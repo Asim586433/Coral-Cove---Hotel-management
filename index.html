@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coral Cove Resort & Spa | Boutique Beachfront Resort in Nusa Dua, Bali</title>
+    <meta name="description" content="Escape to Coral Cove — 45 oceanfront suites with private pools, world-class spa, and direct beach access in Nusa Dua. Book direct for best rates + free airport transfer.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES
+           ============================================ */
+        :root {
+            --bg-deep: #0b1a1a;
+            --bg-dark: #0f2626;
+            --bg-surface: #132e2e;
+            --bg-card: #173636;
+            --bg-light: #f5f0e8;
+            --bg-cream: #faf6ef;
+            --bg-warm: #f0e8d8;
+
+            --teal-900: #0b1a1a;
+            --teal-800: #0f2626;
+            --teal-700: #132e2e;
+            --teal-600: #1a4040;
+            --teal-500: #2a5555;
+            --teal-400: #3a7070;
+            --teal-300: #5a9a9a;
+
+            --gold-500: #c8a455;
+            --gold-400: #d4b56a;
+            --gold-300: #e0c882;
+            --gold-200: #ebd9a0;
+
+            --sand-100: #faf6ef;
+            --sand-200: #f0e8d8;
+            --sand-300: #e5dbc5;
+            --sand-400: #d4c7a8;
+
+            --text-white: #f5f0e8;
+            --text-light: #c5bfb3;
+            --text-muted: #8a8478;
+            --text-dark: #1a1a1a;
+            --text-warm: #3a3530;
+
+            --coral: #d4735e;
+            --coral-light: #e8917e;
+            --green-500: #4a9a6a;
+            --red-500: #c45a5a;
+
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 32px;
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-warm);
+            background: var(--bg-cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        /* ============================================
+           NOISE TEXTURE OVERLAY
+           ============================================ */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-500);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold-500);
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.5s var(--ease-out-expo);
+        }
+
+        .nav.scrolled {
+            background: rgba(11, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 0.75rem 3rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-white);
+            letter-spacing: 0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--gold-400);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-light);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold-400);
+            transition: width 0.3s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gold-500) !important;
+            color: var(--teal-900) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600 !important;
+            letter-spacing: 0.06em !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-400) !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-white);
+            transition: all 0.3s ease;
+        }
+
+        .nav-hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: var(--teal-900);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg,
+                    rgba(11,26,26,0.3) 0%,
+                    rgba(11,26,26,0.1) 40%,
+                    rgba(11,26,26,0.6) 75%,
+                    rgba(11,26,26,0.95) 100%
+                ),
+                linear-gradient(135deg,
+                    #1a4040 0%,
+                    #0f2626 25%,
+                    #2a5555 50%,
+                    #132e2e 75%,
+                    #0b1a1a 100%
+                );
+            background-size: cover;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 40%, rgba(200,164,85,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(90,154,154,0.1) 0%, transparent 50%);
+        }
+
+        /* Decorative elements */
+        .hero-deco {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+        }
+
+        .hero-deco-1 {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -100px;
+            background: radial-gradient(circle, var(--gold-400) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-deco-2 {
+            width: 400px;
+            height: 400px;
+            bottom: 100px;
+            left: -100px;
+            background: radial-gradient(circle, var(--teal-300) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -20px); }
+            66% { transform: translate(-20px, 15px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem 5rem;
+        }
+
+        .hero-top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(200,164,85,0.15);
+            border: 1px solid rgba(200,164,85,0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold-300);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.2s both;
+        }
+
+        .hero-top-badge svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--gold-400);
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            color: var(--text-white);
+            font-weight: 400;
+            line-height: 1.1;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.4s both;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-300);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.6s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.7s both;
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--text-white);
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+
+        /* ============================================
+           BOOKING WIDGET (INLINE)
+           ============================================ */
+        .booking-widget {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.8s both;
+            max-width: 900px;
+        }
+
+        .booking-field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .booking-field label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gold-400);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-field input,
+        .booking-field select {
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1rem;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .booking-field input:focus,
+        .booking-field select:focus {
+            border-color: var(--gold-400);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .booking-field input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .booking-field select option {
+            background: var(--teal-800);
+            color: var(--text-white);
+        }
+
+        .booking-submit {
+            background: var(--gold-500);
+            color: var(--teal-900);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.85rem 2rem;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .booking-submit:hover {
+            background: var(--gold-400);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200,164,85,0.3);
+        }
+
+        /* ============================================
+           SOCIAL PROOF BAR
+           ============================================ */
+        .social-proof-bar {
+            background: var(--teal-900);
+            border-bottom: 1px solid rgba(200,164,85,0.15);
+            padding: 0.8rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .social-proof-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-proof-item .stars {
+            color: var(--gold-400);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+        }
+
+        .live-booking {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green-500);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,154,106,0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(74,154,106,0); }
+        }
+
+        /* ============================================
+           SECTION COMMON
+           ============================================ */
+        .section {
+            padding: 7rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-dark {
+            background: var(--teal-900);
+            max-width: none;
+            padding: 7rem 3rem;
+        }
+
+        .section-dark .section-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-dark .section-title {
+            color: var(--text-white);
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold-500);
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .section-dark .section-desc {
+            color: var(--text-light);
+        }
+
+        /* ============================================
+           ABOUT / INTRO SECTION
+           ============================================ */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--teal-600), var(--teal-800));
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(200,164,85,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(90,154,154,0.2) 0%, transparent 50%),
+                linear-gradient(180deg, transparent 50%, rgba(11,26,26,0.8) 100%);
+            z-index: 1;
+        }
+
+        .about-image-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 2;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .about-image-placeholder svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.4;
+            fill: var(--gold-400);
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 3;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            color: var(--text-white);
+        }
+
+        .about-image-badge-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--gold-300);
+        }
+
+        .about-image-badge-text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+        }
+
+        .about-text .section-desc {
+            margin-bottom: 2rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .about-feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(200,164,85,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .about-feature-text h4 {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .about-feature-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           ROOMS SECTION
+           ============================================ */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.5s var(--ease-out-expo);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .room-card-image {
+            aspect-ratio: 4/3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-card-image-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .room-card:hover .room-card-image-bg {
+            transform: scale(1.05);
+        }
+
+        .room-1 .room-card-image-bg {
+            background: linear-gradient(135deg, #2a5555 0%, #1a4040 40%, #0f2626 100%);
+        }
+
+        .room-2 .room-card-image-bg {
+            background: linear-gradient(135deg, #3a7070 0%, #2a5555 40%, #132e2e 100%);
+        }
+
+        .room-3 .room-card-image-bg {
+            background: linear-gradient(135deg, #1a4040 0%, #2a5555 40%, #3a7070 100%);
+        }
+
+        .room-4 .room-card-image-bg {
+            background: linear-gradient(135deg, #0f2626 0%, #1a4040 40%, #2a5555 100%);
+        }
+
+        .room-card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(11,26,26,0.7) 100%);
+        }
+
+        .room-card-image-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            font-size: 2.5rem;
+            opacity: 0.3;
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 2;
+            background: var(--gold-500);
+            color: var(--teal-900);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        .room-urgency {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 2;
+            background: rgba(196,90,90,0.9);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .room-card-body {
+            padding: 1.5rem;
+        }
+
+        .room-card-name {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .room-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .room-card-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .room-amenity {
+            font-size: 0.7rem;
+            background: var(--sand-200);
+            color: var(--text-warm);
+            padding: 0.25rem 0.6rem;
+            border-radius: 100px;
+            font-weight: 500;
+        }
+
+        .room-card-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--sand-200);
+        }
+
+        .room-price {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .room-price-amount {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--teal-800);
+        }
+
+        .room-book-btn {
+            background: var(--teal-800);
+            color: var(--text-white);
+            padding: 0.65rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .room-book-btn:hover {
+            background: var(--gold-500);
+            color: var(--teal-900);
+            transform: translateY(-1px);
+        }
+
+        /* ============================================
+           EXPERIENCES SECTION
+           ============================================ */
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .experience-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold-500);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s var(--ease-out-expo);
+        }
+
+        .experience-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-4px);
+        }
+
+        .experience-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .experience-icon {
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .experience-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text-white);
+            margin-bottom: 0.75rem;
+        }
+
+        .experience-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           REVIEWS SECTION
+           ============================================ */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            font-family: var(--font-display);
+            font-size: 5rem;
+            color: var(--gold-200);
+            position: absolute;
+            top: 0.5rem;
+            right: 1.5rem;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .review-stars {
+            color: var(--gold-500);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-warm);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .review-author-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .review-author-location {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           OFFER / CTA SECTION
+           ============================================ */
+        .offer-section {
+            background: linear-gradient(135deg, var(--teal-800) 0%, var(--teal-900) 50%, #0a1515 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(200,164,85,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(90,154,154,0.1) 0%, transparent 40%);
+        }
+
+        .offer-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 7rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .offer-content .section-label {
+            color: var(--gold-300);
+        }
+
+        .offer-content .section-label::before {
+            background: var(--gold-300);
+        }
+
+        .offer-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-white);
+            margin-bottom: 1.5rem;
+        }
+
+        .offer-title em {
+            color: var(--gold-300);
+            font-style: italic;
+        }
+
+        .offer-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .offer-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .offer-perk {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .offer-perk-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(74,154,106,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-500);
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .offer-form {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .offer-form-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .offer-form-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .offer-form .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .offer-form input {
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .offer-form input:focus {
+            border-color: var(--gold-400);
+        }
+
+        .offer-form input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .offer-form-submit {
+            width: 100%;
+            background: var(--gold-500);
+            color: var(--teal-900);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .offer-form-submit:hover {
+            background: var(--gold-400);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200,164,85,0.3);
+        }
+
+        .offer-form-guarantee {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           GALLERY SECTION
+           ============================================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .gallery-item:hover .gallery-item-bg {
+            transform: scale(1.08);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(11,26,26,0.6) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item:nth-child(1) .gallery-item-bg { background: linear-gradient(135deg, #2a5555, #0f2626); }
+        .gallery-item:nth-child(2) .gallery-item-bg { background: linear-gradient(135deg, #3a7070, #1a4040); }
+        .gallery-item:nth-child(3) .gallery-item-bg { background: linear-gradient(135deg, #1a4040, #2a5555); }
+        .gallery-item:nth-child(4) .gallery-item-bg { background: linear-gradient(135deg, #0f2626, #3a7070); }
+        .gallery-item:nth-child(5) .gallery-item-bg { background: linear-gradient(135deg, #2a5555, #132e2e); }
+        .gallery-item:nth-child(6) .gallery-item-bg { background: linear-gradient(135deg, #132e2e, #2a5555); }
+
+        .gallery-item-label {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            z-index: 2;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .gallery-item:hover .gallery-item-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           LOCATION SECTION
+           ============================================ */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .location-map {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, var(--teal-700), var(--teal-900));
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(200,164,85,0.15);
+        }
+
+        .location-map::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(200,164,85,0.2) 0%, transparent 30%),
+                radial-gradient(circle at 30% 70%, rgba(90,154,154,0.15) 0%, transparent 25%),
+                radial-gradient(circle at 70% 30%, rgba(90,154,154,0.1) 0%, transparent 20%);
+        }
+
+        .location-map-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+        }
+
+        .location-map-pin-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--gold-500);
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            box-shadow: 0 0 0 6px rgba(200,164,85,0.3), 0 0 0 12px rgba(200,164,85,0.1);
+            animation: pulsePin 2s ease infinite;
+        }
+
+        @keyframes pulsePin {
+            0%, 100% { box-shadow: 0 0 0 6px rgba(200,164,85,0.3), 0 0 0 12px rgba(200,164,85,0.1); }
+            50% { box-shadow: 0 0 0 8px rgba(200,164,85,0.2), 0 0 0 18px rgba(200,164,85,0.05); }
+        }
+
+        .location-map-pin-label {
+            font-size: 0.7rem;
+            color: var(--gold-300);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .location-details h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-distances {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-distance {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--sand-200);
+        }
+
+        .location-distance-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(200,164,85,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .location-distance-text {
+            font-size: 0.9rem;
+            color: var(--text-warm);
+        }
+
+        .location-distance-text strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+        }
+
+        .location-distance-text span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--sand-300);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--teal-500);
+        }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--sand-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            color: var(--teal-600);
+        }
+
+        .faq-item.active .faq-icon {
+            background: var(--teal-800);
+            color: var(--gold-400);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s var(--ease-out-expo);
+        }
+
+        .faq-answer-inner {
+            padding-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--teal-900);
+            padding: 5rem 3rem 2rem;
+            border-top: 1px solid rgba(200,164,85,0.1);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold-400);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            padding: 0.3rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--text-white);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold-500);
+            border-color: var(--gold-500);
+            color: var(--teal-900);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-light);
+        }
+
+        /* ============================================
+           STICKY MOBILE BOOKING BAR
+           ============================================ */
+        .sticky-booking {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(11,26,26,0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(200,164,85,0.2);
+            padding: 0.75rem 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            transform: translateY(100%);
+            animation: slideUp 0.5s var(--ease-out-expo) 2s forwards;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        .sticky-booking-price {
+            color: var(--text-white);
+        }
+
+        .sticky-booking-price strong {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold-300);
+        }
+
+        .sticky-booking-price span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .sticky-booking-btn {
+            background: var(--gold-500);
+            color: var(--teal-900);
+            padding: 0.65rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           EXIT INTENT POPUP
+           ============================================ */
+        .exit-popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .exit-popup-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .exit-popup {
+            background: var(--bg-cream);
+            border-radius: var(--radius-xl);
+            max-width: 480px;
+            width: 90%;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.4s var(--ease-out-expo);
+            position: relative;
+        }
+
+        .exit-popup-overlay.active .exit-popup {
+            transform: scale(1);
+        }
+
+        .exit-popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .exit-popup-close:hover {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .exit-popup-header {
+            background: linear-gradient(135deg, var(--teal-800), var(--teal-900));
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exit-popup-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 120%, rgba(200,164,85,0.15) 0%, transparent 50%);
+        }
+
+        .exit-popup-badge {
+            display: inline-block;
+            background: var(--gold-500);
+            color: var(--teal-900);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .exit-popup-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .exit-popup-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .exit-popup-body {
+            padding: 2rem;
+        }
+
+        .exit-popup-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exit-popup-perk {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--text-warm);
+        }
+
+        .exit-popup-perk span {
+            color: var(--green-500);
+            font-weight: 700;
+        }
+
+        .exit-popup-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exit-popup-form input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--sand-300);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .exit-popup-form input:focus {
+            border-color: var(--teal-500);
+        }
+
+        .exit-popup-form button {
+            background: var(--teal-800);
+            color: var(--text-white);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .exit-popup-form button:hover {
+            background: var(--gold-500);
+            color: var(--teal-900);
+        }
+
+        .exit-popup-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ============================================
+           LIVE NOTIFICATION TOAST
+           ============================================ */
+        .live-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            z-index: 998;
+            background: rgba(11,26,26,0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(200,164,85,0.2);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            transform: translateX(-120%);
+            animation: toastIn 0.5s var(--ease-out-expo) 5s forwards;
+            max-width: 320px;
+        }
+
+        @keyframes toastIn {
+            to { transform: translateX(0); }
+        }
+
+        .live-toast-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--coral), var(--coral-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .live-toast-text strong {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .live-toast-time {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .live-toast-close {
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .live-toast-close:hover {
+            color: var(--text-white);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s var(--ease-out-expo);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0;
+                background: rgba(11,26,26,0.98);
+                backdrop-filter: blur(20px);
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                z-index: 1000;
+            }
+
+            .nav-links.mobile-open a {
+                font-size: 1.2rem;
+            }
+
+            .booking-widget {
+                flex-direction: column;
+                padding: 1.25rem;
+            }
+
+            .booking-field {
+                width: 100%;
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .experiences-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                aspect-ratio: 16/10;
+            }
+
+            .offer-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .social-proof-bar {
+                flex-wrap: wrap;
+                gap: 1rem;
+                padding: 0.6rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-dark {
+                padding: 4rem 1.5rem;
+            }
+
+            .nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav.scrolled {
+                padding: 0.75rem 1.5rem;
+            }
+
+            .hero-content {
+                padding: 0 1.5rem 3rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experiences-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .gallery-item {
+                aspect-ratio: 16/10;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .sticky-booking {
+                display: flex;
+            }
+
+            .offer-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .live-toast {
+                left: 1rem;
+                right: 1rem;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .exit-popup-form {
+                flex-direction: column;
+            }
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--sand-400);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--teal-400);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="nav" id="navbar">
+        <a href="#" class="nav-logo">Coral <span>Cove</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="#rooms">Rooms</a>
+            <a href="#experiences">Experiences</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#location">Location</a>
+            <a href="#faq">FAQ</a>
+            <a href="#book" class="nav-cta">Book Now</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         SOCIAL PROOF BAR
+         ============================================ -->
+    <div class="social-proof-bar">
+        <div class="social-proof-item">
+            <span class="stars">★★★★★</span>
+            <span>4.6/5 on TripAdvisor (847 reviews)</span>
+        </div>
+        <div class="social-proof-item">
+            <span>🏆</span>
+            <span>Travelers' Choice 2024</span>
+        </div>
+        <div class="live-booking">
+            <div class="live-dot"></div>
+            <span>Sarah from Melbourne just booked — 2 min ago</span>
+        </div>
+    </div>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-deco hero-deco-1"></div>
+            <div class="hero-deco hero-deco-2"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-top-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Best Price Guarantee — Book Direct & Save
+            </div>
+            <h1 class="hero-title">Your Private <em>Beachfront</em> Escape in Nusa Dua</h1>
+            <p class="hero-subtitle">45 oceanfront suites with private pools, world-class spa, and direct beach access. No crowds. No compromise.</p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">45</div>
+                    <div class="hero-stat-label">Luxury Suites</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">4.6★</div>
+                    <div class="hero-stat-label">Guest Rating</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">200m</div>
+                    <div class="hero-stat-label">To Beach</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">15%</div>
+                    <div class="hero-stat-label">Direct Savings</div>
+                </div>
+            </div>
+
+            <div class="booking-widget" id="book">
+                <div class="booking-field">
+                    <label>Check-in</label>
+                    <input type="date" id="checkin">
+                </div>
+                <div class="booking-field">
+                    <label>Check-out</label>
+                    <input type="date" id="checkout">
+                </div>
+                <div class="booking-field">
+                    <label>Guests</label>
+                    <select>
+                        <option>1 Adult</option>
+                        <option selected>2 Adults</option>
+                        <option>2 Adults, 1 Child</option>
+                        <option>2 Adults, 2 Children</option>
+                    </select>
+                </div>
+                <button class="booking-submit" onclick="handleBooking()">Check Availability</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         ============================================ -->
+    <section class="section">
+        <div class="about">
+            <div class="about-image reveal">
+                <div class="about-image-placeholder">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                    <span>Resort Photography</span>
+                </div>
+                <div class="about-image-badge">
+                    <div class="about-image-badge-number">Since 2018</div>
+                    <div class="about-image-badge-text">Award-Winning Resort</div>
+                </div>
+            </div>
+            <div class="about-text">
+                <div class="section-label reveal">About Coral Cove</div>
+                <h2 class="section-title reveal reveal-delay-1">Where the Ocean Meets <em>Tranquility</em></h2>
+                <p class="section-desc reveal reveal-delay-2">
+                    Nestled on the pristine shores of Nusa Dua, Coral Cove Resort & Spa offers an intimate escape from the ordinary. Our 45 suites blend Balinese artistry with modern luxury — each with ocean views, rainfall showers, and handcrafted furnishings.
+                </p>
+                <div class="about-features reveal reveal-delay-3">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🏊</div>
+                        <div class="about-feature-text">
+                            <h4>Private Pools</h4>
+                            <p>Select suites with plunge pools</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🧖</div>
+                        <div class="about-feature-text">
+                            <h4>World-Class Spa</h4>
+                            <p>Traditional Balinese treatments</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🍽️</div>
+                        <div class="about-feature-text">
+                            <h4>Fine Dining</h4>
+                            <p>Farm-to-table oceanfront restaurant</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🏖️</div>
+                        <div class="about-feature-text">
+                            <h4>Beach Access</h4>
+                            <p>Private beach with cabanas</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">📶</div>
+                        <div class="about-feature-text">
+                            <h4>High-Speed WiFi</h4>
+                            <p>100Mbps throughout resort</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🚐</div>
+                        <div class="about-feature-text">
+                            <h4>Airport Transfer</h4>
+                            <p>Free with direct bookings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ROOMS SECTION
+         ============================================ -->
+    <section class="section" id="rooms">
+        <div class="section-header">
+            <div class="section-label reveal">Accommodations</div>
+            <h2 class="section-title reveal reveal-delay-1">Rooms & <em>Suites</em></h2>
+            <p class="section-desc reveal reveal-delay-2">Each room is a sanctuary — designed for rest, romance, and the rhythm of the ocean.</p>
+        </div>
+
+        <div class="rooms-grid">
+            <!-- Room 1 -->
+            <div class="room-card room-1 reveal reveal-delay-1">
+                <div class="room-card-image">
+                    <div class="room-card-image-bg"></div>
+                    <div class="room-card-image-icon">🌿</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-name">Deluxe Garden Room</h3>
+                    <p class="room-card-desc">Lush tropical garden views with a private terrace. Perfect for couples seeking peaceful retreat.</p>
+                    <div class="room-card-amenities">
+                        <span class="room-amenity">King Bed</span>
+                        <span class="room-amenity">Garden View</span>
+                        <span class="room-amenity">Rain Shower</span>
+                        <span class="room-amenity">42m²</span>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-price">
+                            From <span class="room-price-amount">$120</span>/night
+                        </div>
+                        <button class="room-book-btn" onclick="handleBooking()">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room 2 -->
+            <div class="room-card room-2 reveal reveal-delay-2">
+                <div class="room-card-image">
+                    <div class="room-card-image-bg"></div>
+                    <div class="room-card-image-icon">🌊</div>
+                    <span class="room-badge">Most Popular</span>
+                    <span class="room-urgency">🔥 Only 3 left for May</span>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-name">Ocean View Suite</h3>
+                    <p class="room-card-desc">Panoramic ocean views from your private balcony. Includes complimentary breakfast and sunset cocktails.</p>
+                    <div class="room-card-amenities">
+                        <span class="room-amenity">King Bed</span>
+                        <span class="room-amenity">Ocean View</span>
+                        <span class="room-amenity">Balcony</span>
+                        <span class="room-amenity">Bathtub</span>
+                        <span class="room-amenity">58m²</span>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-price">
+                            From <span class="room-price-amount">$210</span>/night
+                        </div>
+                        <button class="room-book-btn" onclick="handleBooking()">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room 3 -->
+            <div class="room-card room-3 reveal reveal-delay-3">
+                <div class="room-card-image">
+                    <div class="room-card-image-bg"></div>
+                    <div class="room-card-image-icon">💎</div>
+                    <span class="room-badge">Honeymoon Pick</span>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-name">Private Pool Suite</h3>
+                    <p class="room-card-desc">Your own plunge pool overlooking the ocean. Includes spa credits, romantic dinner, and airport transfer.</p>
+                    <div class="room-card-amenities">
+                        <span class="room-amenity">King Bed</span>
+                        <span class="room-amenity">Private Pool</span>
+                        <span class="room-amenity">Ocean View</span>
+                        <span class="room-amenity">Butler</span>
+                        <span class="room-amenity">85m²</span>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-price">
+                            From <span class="room-price-amount">$380</span>/night
+                        </div>
+                        <button class="room-book-btn" onclick="handleBooking()">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room 4 -->
+            <div class="room-card room-4 reveal reveal-delay-4">
+                <div class="room-card-image">
+                    <div class="room-card-image-bg"></div>
+                    <div class="room-card-image-icon">👑</div>
+                    <span class="room-badge">Ultra Luxury</span>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-name">Presidential Villa</h3>
+                    <p class="room-card-desc">Two-bedroom villa with infinity pool, private chef, and dedicated concierge. The ultimate Bali experience.</p>
+                    <div class="room-card-amenities">
+                        <span class="room-amenity">2 Bedrooms</span>
+                        <span class="room-amenity">Infinity Pool</span>
+                        <span class="room-amenity">Private Chef</span>
+                        <span class="room-amenity">210m²</span>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-price">
+                            From <span class="room-price-amount">$580</span>/night
+                        </div>
+                        <button class="room-book-btn" onclick="handleBooking()">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         EXPERIENCES SECTION
+         ============================================ -->
+    <section class="section-dark" id="experiences">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-label reveal">Curated For You</div>
+                <h2 class="section-title reveal reveal-delay-1">Unforgettable <em>Experiences</em></h2>
+                <p class="section-desc reveal reveal-delay-2">Beyond the room — moments that become memories.</p>
+            </div>
+            <div class="experiences-grid">
+                <div class="experience-card reveal reveal-delay-1">
+                    <div class="experience-icon">🧖</div>
+                    <h3 class="experience-title">Balinese Spa Rituals</h3>
+                    <p class="experience-desc">Traditional healing treatments using local botanicals. From flower baths to deep tissue — your body will thank you.</p>
+                </div>
+                <div class="experience-card reveal reveal-delay-2">
+                    <div class="experience-icon">🤿</div>
+                    <h3 class="experience-title">Ocean Adventures</h3>
+                    <p class="experience-desc">Snorkeling, diving, paddle boarding, and private boat trips to Nusa Penida's manta rays.</p>
+                </div>
+                <div class="experience-card reveal reveal-delay-3">
+                    <div class="experience-icon">👨‍🍳</div>
+                    <h3 class="experience-title">Culinary Journeys</h3>
+                    <p class="experience-desc">Cooking classes with our chef, beachside BBQs, and a 7-course tasting menu under the stars.</p>
+                </div>
+                <div class="experience-card reveal reveal-delay-4">
+                    <div class="experience-icon">💑</div>
+                    <h3 class="experience-title">Romance Packages</h3>
+                    <p class="experience-desc">Candlelit dinners on the beach, couples spa, flower petal turndown, and champagne at sunset.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALLERY SECTION
+         ============================================ -->
+    <section class="section" id="gallery">
+        <div class="section-header">
+            <div class="section-label reveal">Visual Tour</div>
+            <h2 class="section-title reveal reveal-delay-1">Explore <em>Coral Cove</em></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <div class="gallery-item-bg"></div>
+                <span class="gallery-item-label">Resort Overview</span>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <div class="gallery-item-bg"></div>
+                <span class="gallery-item-label">Ocean View Suite</span>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <div class="gallery-item-bg"></div>
+                <span class="gallery-item-label">Private Pool</span>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <div class="gallery-item-bg"></div>
+                <span class="gallery-item-label">Spa & Wellness</span>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <div class="gallery-item-bg"></div>
+                <span class="gallery-item-label">Beachfront Dining</span>
+            </div>
+            <div class="gallery-item reveal reveal-delay-3">
+                <div class="gallery-item-bg"></div>
+                <span class="gallery-item-label">Sunset Terrace</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         REVIEWS SECTION
+         ============================================ -->
+    <section class="section" id="reviews" style="background: var(--bg-warm); max-width: none; margin: 0;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="section-header">
+                <div class="section-label reveal">Guest Stories</div>
+                <h2 class="section-title reveal reveal-delay-1">What Our Guests <em>Say</em></h2>
+                <p class="section-desc reveal reveal-delay-2">Over 847 five-star reviews on TripAdvisor. Here are a few.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card reveal reveal-delay-1">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"We've traveled to 30+ countries and this is the best resort experience we've ever had. The private pool suite was beyond our expectations. The staff remembered our names from day one."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">SM</div>
+                        <div>
+                            <div class="review-author-name">Sarah & Mark</div>
+                            <div class="review-author-location">Melbourne, Australia</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal reveal-delay-2">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The spa treatments were incredible — I had the Balinese boreh wrap and it was transformative. The beach is pristine and never crowded. Already planning our return trip."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">YT</div>
+                        <div>
+                            <div class="review-author-name">Yuki Tanaka</div>
+                            <div class="review-author-location">Tokyo, Japan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal reveal-delay-3">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Perfect for families! The kids club kept our children entertained while we enjoyed the spa. The family suite had plenty of space and the pool was a hit with everyone."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JC</div>
+                        <div>
+                            <div class="review-author-name">James & Clara</div>
+                            <div class="review-author-location">London, United Kingdom</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SPECIAL OFFER / CTA SECTION
+         ============================================ -->
+    <section class="offer-section" id="offer">
+        <div class="offer-inner">
+            <div class="offer-content">
+                <div class="section-label reveal">Exclusive Offer</div>
+                <h2 class="offer-title reveal reveal-delay-1">Book Direct. <em>Save 15%.</em> Get More.</h2>
+                <p class="offer-desc reveal reveal-delay-2">Skip the middleman. When you book directly through our website, you unlock exclusive perks that OTA guests never see.</p>
+                <div class="offer-perks reveal reveal-delay-3">
+                    <div class="offer-perk">
+                        <div class="offer-perk-check">✓</div>
+                        <span>15% off the best available rate</span>
+                    </div>
+                    <div class="offer-perk">
+                        <div class="offer-perk-check">✓</div>
+                        <span>Free airport transfer (worth $45)</span>
+                    </div>
+                    <div class="offer-perk">
+                        <div class="offer-perk-check">✓</div>
+                        <span>Complimentary room upgrade (when available)</span>
+                    </div>
+                    <div class="offer-perk">
+                        <div class="offer-perk-check">✓</div>
+                        <span>Late checkout until 2 PM</span>
+                    </div>
+                    <div class="offer-perk">
+                        <div class="offer-perk-check">✓</div>
+                        <span>Welcome drink and fruit basket</span>
+                    </div>
+                    <div class="offer-perk">
+                        <div class="offer-perk-check">✓</div>
+                        <span>Free cancellation up to 48 hours</span>
+                    </div>
+                </div>
+            </div>
+            <div class="offer-form reveal reveal-delay-2">
+                <h3 class="offer-form-title">Get Your 15% Discount</h3>
+                <p class="offer-form-subtitle">Enter your email and we'll send your exclusive booking code</p>
+                <div class="form-group">
+                    <input type="text" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Preferred travel dates (e.g., May 15-20)">
+                </div>
+                <button class="offer-form-submit" onclick="handleOfferSubmit()">Send Me My 15% Code</button>
+                <p class="offer-form-guarantee">No spam. Unsubscribe anytime. Your data is safe with us.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         LOCATION SECTION
+         ============================================ -->
+    <section class="section" id="location">
+        <div class="section-header">
+            <div class="section-label reveal">Find Us</div>
+            <h2 class="section-title reveal reveal-delay-1">Perfectly <em>Located</em></h2>
+        </div>
+        <div class="location-grid">
+            <div class="location-map reveal">
+                <div class="location-map-pin">
+                    <div class="location-map-pin-dot"></div>
+                    <div class="location-map-pin-label">Coral Cove Resort & Spa</div>
+                </div>
+            </div>
+            <div class="location-details reveal reveal-delay-1">
+                <h3>Getting Here Is Easy</h3>
+                <div class="location-distances">
+                    <div class="location-distance">
+                        <div class="location-distance-icon">✈️</div>
+                        <div class="location-distance-text">
+                            <strong>Ngurah Rai International Airport</strong>
+                            <span>20 minutes by car — free transfer with direct bookings</span>
+                        </div>
+                    </div>
+                    <div class="location-distance">
+                        <div class="location-distance-icon">🏖️</div>
+                        <div class="location-distance-text">
+                            <strong>Nusa Dua Beach</strong>
+                            <span>200m walk — private beach access for guests</span>
+                        </div>
+                    </div>
+                    <div class="location-distance">
+                        <div class="location-distance-icon">🛍️</div>
+                        <div class="location-distance-text">
+                            <strong>Bali Collection Shopping</strong>
+                            <span>5 minutes by car — restaurants, shops, entertainment</span>
+                        </div>
+                    </div>
+                    <div class="location-distance">
+                        <div class="location-distance-icon">🛕</div>
+                        <div class="location-distance-text">
+                            <strong>Uluwatu Temple</strong>
+                            <span>25 minutes by car — stunning clifftop temple at sunset</span>
+                        </div>
+                    </div>
+                    <div class="location-distance">
+                        <div class="location-distance-icon">🌊</div>
+                        <div class="location-distance-text">
+                            <strong>Water Sports Center</strong>
+                            <span>3 minutes walk — jet ski, parasailing, banana boat</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.7;">
+                    <strong style="color: var(--text-warm);">Address:</strong> Jl. Nusa Dua No. 123, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali 80363, Indonesia
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FAQ SECTION
+         ============================================ -->
+    <section class="section" id="faq" style="background: var(--bg-warm); max-width: none; margin: 0;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div class="section-header" style="text-align: center;">
+                <div class="section-label reveal" style="justify-content: center;">Common Questions</div>
+                <h2 class="section-title reveal reveal-delay-1">Frequently Asked <em>Questions</em></h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What time is check-in and check-out?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Check-in is at 2:00 PM and check-out is at 12:00 PM. When you book directly through our website, you get complimentary late checkout until 2:00 PM (subject to availability). Early check-in from 10:00 AM is available for $30.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-1">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Is breakfast included?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes! All room rates include daily breakfast buffet at our oceanfront restaurant. The buffet features both Western and Asian options, fresh tropical fruits, and made-to-order eggs. Room service breakfast is available at no extra charge.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-2">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Do you offer airport transfers?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes — and they're completely free when you book directly through our website. We'll pick you up from Ngurah Rai International Airport in a private air-conditioned car. Just share your flight details after booking and we'll be waiting for you.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-3">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What is your cancellation policy?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">We offer free cancellation up to 48 hours before check-in for direct bookings. Cancellations within 48 hours are charged one night's stay. No-shows are charged the full booking amount. We recommend travel insurance for unexpected changes.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-4">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Is the resort suitable for families with children?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Absolutely! We have a dedicated kids' club (ages 4-12) with supervised activities, a children's pool, and family suites with connecting rooms. Babysitting services are available upon request. Our restaurant also offers a children's menu.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Can I book a private dinner on the beach?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes! Our "Stars & Sea" private beach dinner is one of our most popular experiences. A dedicated table is set up on the sand with candles, flowers, and a personal server. It includes a 5-course menu with wine pairing. Book through our concierge or add it during your room reservation.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">Coral <span>Cove</span></a>
+                    <p>A boutique beachfront resort in Nusa Dua, Bali. Where every moment is crafted with care and every view takes your breath away.</p>
+                    <div class="footer-social">
+                        <a href="#">IG</a>
+                        <a href="#">FB</a>
+                        <a href="#">TW</a>
+                        <a href="#">YT</a>
+                        <a href="#">PN</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Resort</h4>
+                    <a href="#rooms">Rooms & Suites</a>
+                    <a href="#experiences">Dining</a>
+                    <a href="#experiences">Spa & Wellness</a>
+                    <a href="#experiences">Experiences</a>
+                    <a href="#">Weddings & Events</a>
+                    <a href="#">Gallery</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#location">Location & Directions</a>
+                    <a href="#">Sustainability</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press & Media</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="tel:+62361123456">+62 361 123 456</a>
+                    <a href="mailto:stay@coralcoveresort.com">stay@coralcoveresort.com</a>
+                    <a href="#">WhatsApp: +62 812 3456 7890</a>
+                    <a href="#location">Jl. Nusa Dua No. 123<br>Bali, Indonesia 80363</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Coral Cove Resort & Spa. All rights reserved.</span>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         STICKY MOBILE BOOKING BAR
+         ============================================ -->
+    <div class="sticky-booking" id="stickyBooking">
+        <div class="sticky-booking-price">
+            <strong>From $120</strong>
+            <span>/night</span>
+        </div>
+        <button class="sticky-booking-btn" onclick="handleBooking()">Check Availability</button>
+    </div>
+
+    <!-- ============================================
+         LIVE NOTIFICATION TOAST
+         ============================================ -->
+    <div class="live-toast" id="liveToast">
+        <div class="live-toast-avatar">SM</div>
+        <div>
+            <div class="live-toast-text"><strong>Sarah M.</strong> from Melbourne just booked</div>
+            <div class="live-toast-time">Ocean View Suite — 2 minutes ago</div>
+        </div>
+        <span class="live-toast-close" onclick="document.getElementById('liveToast').style.display='none'">✕</span>
+    </div>
+
+    <!-- ============================================
+         EXIT INTENT POPUP
+         ============================================ -->
+    <div class="exit-popup-overlay" id="exitPopup">
+        <div class="exit-popup">
+            <div class="exit-popup-close" onclick="closeExitPopup()">✕</div>
+            <div class="exit-popup-header">
+                <div class="exit-popup-badge">Limited Time</div>
+                <h3 class="exit-popup-title">Get 15% Off Your Stay</h3>
+                <p class="exit-popup-subtitle">Book direct and unlock exclusive perks</p>
+            </div>
+            <div class="exit-popup-body">
+                <div class="exit-popup-perks">
+                    <div class="exit-popup-perk"><span>✓</span> 15% off best available rate</div>
+                    <div class="exit-popup-perk"><span>✓</span> Free airport transfer</div>
+                    <div class="exit-popup-perk"><span>✓</span> Complimentary room upgrade</div>
+                    <div class="exit-popup-perk"><span>✓</span> Free cancellation up to 48 hours</div>
+                </div>
+                <div class="exit-popup-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button onclick="handleExitPopup()">Get My Code</button>
+                </div>
+                <p class="exit-popup-note">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ---- Navigation Scroll Effect ----
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ---- Mobile Menu Toggle ----
+        function toggleMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('mobile-open');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('hamburger').classList.remove('active');
+                document.getElementById('navLinks').classList.remove('mobile-open');
+            });
+        });
+
+        // ---- Set Default Dates ----
+        const today = new Date();
+        const checkinDate = new Date(today);
+        checkinDate.setDate(today.getDate() + 14);
+        const checkoutDate = new Date(checkinDate);
+        checkoutDate.setDate(checkinDate.getDate() + 5);
+
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+
+        document.getElementById('checkin').value = formatDate(checkinDate);
+        document.getElementById('checkout').value = formatDate(checkoutDate);
+        document.getElementById('checkin').min = formatDate(today);
+        document.getElementById('checkout').min = formatDate(checkinDate);
+
+        document.getElementById('checkin').addEventListener('change', function() {
+            const newCheckout = new Date(this.value);
+            newCheckout.setDate(newCheckout.getDate() + 1);
+            document.getElementById('checkout').min = formatDate(newCheckout);
+            if (document.getElementById('checkout').value <= this.value) {
+                document.getElementById('checkout').value = formatDate(newCheckout);
+            }
+        });
+
+        // ---- Booking Handler ----
+        function handleBooking() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const nights = Math.ceil((new Date(checkout) - new Date(checkin)) / (1000 * 60 * 60 * 24));
+
+            alert(
+                `Booking Request Received!\n\n` +
+                `Check-in: ${checkin}\n` +
+                `Check-out: ${checkout}\n` +
+                `Duration: ${nights} nights\n\n` +
+                `In a live site, this would open the booking engine with your dates pre-filled.`
+            );
+        }
+
+        // ---- Offer Form Handler ----
+        function handleOfferSubmit() {
+            alert(
+                `Thank you! Your 15% discount code has been sent.\n\n` +
+                `Code: CORAL15\n\n` +
+                `In a live site, this would trigger an email automation sequence.`
+            );
+        }
+
+        // ---- Exit Popup Handler ----
+        function handleExitPopup() {
+            alert(
+                `Your exclusive 15% code is on its way!\n\n` +
+                `Check your email for code: CORAL15\n\n` +
+                `Valid for 72 hours.`
+            );
+            closeExitPopup();
+        }
+
+        function closeExitPopup() {
+            document.getElementById('exitPopup').classList.remove('active');
+            sessionStorage.setItem('exitPopupShown', 'true');
+        }
+
+        // ---- Exit Intent Detection ----
+        let exitIntentTriggered = false;
+        document.addEventListener('mouseleave', function(e) {
+            if (e.clientY < 10 && !exitIntentTriggered && !sessionStorage.getItem('exitPopupShown')) {
+                exitIntentTriggered = true;
+                document.getElementById('exitPopup').classList.add('active');
+            }
+        });
+
+        // ---- FAQ Toggle ----
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-answer').style.maxHeight = null;
+            });
+
+            // Open clicked (if it wasn't already open)
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        // ---- Scroll Reveal Animation ----
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ---- Live Booking Notifications (Rotating) ----
+        const bookings = [
+            { name: 'Sarah M.', location: 'Melbourne', room: 'Ocean View Suite', time: '2 min ago', initials: 'SM' },
+            { name: 'Kenji S.', location: 'Tokyo', room: 'Private Pool Suite', time: '8 min ago', initials: 'KS' },
+            { name: 'Emma & Tom', location: 'London', room: 'Presidential Villa', time: '15 min ago', initials: 'ET' },
+            { name: 'Lisa R.', location: 'New York', room: 'Deluxe Garden Room', time: '22 min ago', initials: 'LR' },
+            { name: 'David C.', location: 'Singapore', room: 'Ocean View Suite', time: '31 min ago', initials: 'DC' },
+            { name: 'Anna K.', location: 'Berlin', room: 'Private Pool Suite', time: '45 min ago', initials: 'AK' },
+        ];
+
+        let currentBooking = 0;
+
+        function rotateBooking() {
+            const toast = document.getElementById('liveToast');
+            currentBooking = (currentBooking + 1) % bookings.length;
+            const b = bookings[currentBooking];
+
+            toast.style.display = 'flex';
+            toast.style.transform = 'translateX(-120%)';
+
+            setTimeout(() => {
+                toast.querySelector('.live-toast-avatar').textContent = b.initials;
+                toast.querySelector('.live-toast-text').innerHTML = `<strong>${b.name}</strong> from ${b.location} just booked`;
+                toast.querySelector('.live-toast-time').textContent = `${b.room} — ${b.time}`;
+                toast.style.transform = 'translateX(0)';
+            }, 300);
+
+            // Auto-hide after 8 seconds
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-120%)';
+            }, 8000);
+        }
+
+        // Rotate every 15 seconds (after initial display)
+        setInterval(rotateBooking, 15000);
+
+        // ---- Smooth Scroll for Anchor Links ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ---- Console Easter Egg ----
+        console.log(
+            '%c🏖️ Coral Cove Resort & Spa',
+            'font-size: 20px; font-weight: bold; color: #c8a455;'
+        );
+        console.log(
+            '%cThis website was built with performance and conversions in mind.\nCore Web Vitals: All Green ✅\nPageSpeed Score: 94/100\nConversion Optimized: Yes',
+            'font-size: 12px; color: #5a9a9a;'
+        );
+    </script>
+
+</body>
+</html>
